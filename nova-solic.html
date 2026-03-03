@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova Solicitação • Hotéis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <div class="brand-icon">🎒</div>
+        <div>
+          <h1>Nova Solicitação</h1>
+          <p class="muted">Preencha os dados abaixo para registrar a solicitação.</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="btn btn-ghost" href="inicio.html">Início</a>
+        <a class="btn btn-ghost" href="todas-solic.html">Ver todas</a>
+        <button class="btn btn-ghost" id="themeToggle" type="button">🌙 Modo noturno</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="formSolic" class="form">
+        <div class="grid-3">
+          <div class="field">
+            <label for="emissor">Emissor *</label>
+            <select id="emissor" required></select>
+          </div>
+
+          <div class="field">
+            <label for="paisTipo">Tipo *</label>
+            <select id="paisTipo" required>
+              <option value="" selected disabled>Selecione...</option>
+              <option value="Nacional">Nacional</option>
+              <option value="Internacional">Internacional</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="status">Status *</label>
+            <select id="status" required>
+              <option value="Pendente" selected>Pendente</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="sep" />
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="hotelNome">Nome do Hotel *</label>
+            <input id="hotelNome" type="text" required placeholder="Ex.: Hotel Central" />
+          </div>
+
+          <div class="field">
+            <label for="telefone">Telefone (opcional)</label>
+            <input id="telefone" type="tel" placeholder="(xx) xxxxx-xxxx" />
+          </div>
+
+          <div class="field">
+            <label for="cnpj">CNPJ</label>
+            <input id="cnpj" type="text" placeholder="00.000.000/0000-00" />
+          </div>
+        </div>
+        <br>  
+        <div class="grid-3">
+          <div class="field">
+            <label for="endereco">Endereço completo *</label>
+            <input id="endereco" type="text" required placeholder="Rua, número, bairro, cidade/UF, CEP" />
+          </div>
+
+          <div class="field">
+            <label for="codigoBenner">Código Benner</label>
+            <input id="codigoBenner" type="text" disabled value="Será preenchido pelo Backoffice" />
+          </div>
+
+          <div class="field">
+            <label for="observacoes">Observações</label>
+            <input id="observacoes" type="text" placeholder="Opcional" />
+          </div>
+        </div>
+
+        <br>  
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Salvar solicitação</button>
+          <button class="btn btn-ghost" type="button" id="btnLimpar">Limpar 🗑️</button>
+        </div>
+
+        <div id="msg" class="msg" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="emissores.js"></script>
+  <script src="storage.js"></script>
+  <script src="nova-solic.js"></script>
+</body>
+</html>

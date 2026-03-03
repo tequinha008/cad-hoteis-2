@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Início • Solicitação de Hotéis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <div class="brand-icon">🏘️</div>
+        <div>
+          <h1>Sistema de Solicitação de Cadastro de Hotéis</h1>
+          <p class="muted">Cadastre e acompanhe suas solicitações</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="btn btn-ghost" href="nova-solic.html">Nova Solicitação ➕</a>
+        <a class="btn btn-primary" href="todas-solic.html">Ver todas 📄</a>
+        <button class="btn btn-ghost" id="themeToggle" type="button">🌙 Modo noturno</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Bem vindo(a)!</h2>
+      <ul class="list">
+        <li>Clicando em <b>Nova Solicitação</b> você cria o pedido de um novo cadastro</li>
+        <li>As solicitações ficam salvas no navegador e você pode visualizar em <b>Ver todas</b></li>
+        <li>Clicando no ícone 🌙 ou ☀️ você alterna entre o modo escuro e claro</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Resumo</h2>
+        <span class="muted" id="lastUpdated">—</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="muted">Total de solicitações</div>
+          <div class="num" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi">
+          <div class="muted">Pendentes</div>
+          <div class="num" id="kpiPendentes">0</div>
+        </div>
+        <div class="kpi">
+          <div class="muted">Aprovadas</div>
+          <div class="num" id="kpiAprovadas">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <section class="card">
+        <h3>Atenção: </h3>
+        <p class="muted">
+          Este não é um sistema online e não possui conectividade com nenhum outro sistema.
+          Os dados ficam salvos apenas no navegador.
+          <br>
+          <br>
+          ➡️ <i>Não compartilhe os dados fora desta instituição</i>
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>Status padrão</h3>
+        <p class="muted">
+          <span>⇒ <span class="badge badge-warn">Pendente</span>
+          <span> para cadastro <b>em análise</b></span></span>
+          <br>
+          <span>⇒ <span class="badge badge-ok">Concluído</span>
+          <span> para cadastro <b>concluído</b></span></span>
+          <br>
+          <span>⇒ <span class="badge badge-bad">Recusado</span>
+          <span> para sinalizar <b>inconsistência</b> ou <b>duplicidade</b></span></span>
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container muted">Sistema de solicitação de cadastro de hotéis</div>
+  </footer>
+
+  <script src="theme.js"></script>
+  <script src="storage.js"></script>
+  <script src="inicio.js"></script>
+</body>
+</html>

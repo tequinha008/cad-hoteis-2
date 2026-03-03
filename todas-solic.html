@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Todas as Solicitações • Hotéis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <div class="brand-icon">📋</div>
+        <div>
+          <h1>Todas as Solicitações</h1>
+          <p class="muted">Filtros e Backoffice (Código Benner).</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="btn btn-ghost" href="inicio.html">Início</a>
+        <a class="btn btn-primary" href="nova-solic.html">Nova Solicitação</a>
+        <button class="btn btn-ghost" id="themeToggle" type="button">🌙 Modo noturno</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="filters">
+        <div class="field">
+          <label for="filtroEmissor">Emissor</label>
+          <select id="filtroEmissor"></select>
+        </div>
+
+        <div class="field">
+          <label for="filtroStatus">Status</label>
+          <select id="filtroStatus">
+            <option value="__TODOS__" selected>Todos</option>
+            <option value="Pendente">Pendente</option>
+            <option value="Aprovado">Aprovado</option>
+            <option value="Recusado">Recusado</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="busca">Busca</label>
+          <input id="busca" type="text" placeholder="Hotel, endereço, emissor, benner..." />
+        </div>
+
+        <div class="actions filters-actions">
+          <button class="btn btn-ghost" id="btnExportar" type="button">Exportar JSON</button>
+          <button class="btn btn-ghost danger" id="btnLimparTudo" type="button">Apagar tudo</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="tabela">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Data</th>
+              <th>Emissor</th>
+              <th>Hotel</th>
+              <th>Tipo</th>
+              <th>CNPJ</th>
+              <th>Cód. Benner</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="vazio" class="empty muted hidden"></div>
+      <div id="msg" class="msg" aria-live="polite"></div>
+    </section>
+
+    <!-- ✅ começa escondido e some ao clicar em Fechar -->
+    <section class="card hidden" id="detalhes">
+      <div class="row-between">
+        <h2>Detalhes</h2>
+        <button class="btn btn-ghost btn-sm" id="btnFecharDetalhes" type="button">Fechar</button>
+      </div>
+      <div class="details-grid" id="detalhesGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container muted">Sistema de solicitação de cadastro de hotéis</div>
+  </footer>
+
+  <script src="theme.js"></script>
+  <script src="emissores.js"></script>
+  <script src="storage.js"></script>
+  <script src="todas-solic.js"></script>
+</body>
+</html>
